@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes divine-glow {
+  0% { 
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+  }
+  100% { 
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-divine-glow {
+  animation: divine-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.gradient-border {
+  background: linear-gradient(45deg, #ca58ab, #2689c8);
+  border-radius: 12px;
+  padding: 2px;
+}
+
+.gradient-border > div {
+  background: #000;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(55, 65, 81, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ca58ab, #2689c8);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #b84a9c, #1e7bb8);
+}
+
+/* Drag and drop visual feedback */
+.drag-over {
+  background: linear-gradient(45deg, rgba(202, 88, 171, 0.2), rgba(38, 137, 200, 0.2));
+  border-color: #ca58ab;
+  transform: scale(1.02);
+}
+
+/* Enhanced drag feedback */
+.dragging {
+  opacity: 0.8;
+  transform: rotate(5deg) scale(1.1);
+  z-index: 1000;
+}
+
+.drag-preview {
+  background: linear-gradient(45deg, rgba(202, 88, 171, 0.9), rgba(38, 137, 200, 0.9));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Particle effects */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Breathing animation for dynamic feel */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Success animation */
+.success-burst {
+  position: relative;
+  overflow: hidden;
+}
+
+.success-burst::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: burst 0.6s ease-out;
+}
+
+@keyframes burst {
+  to {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* Pulse animation for discovered elements */
+.discovered-element {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 5px rgba(202, 88, 171, 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(202, 88, 171, 0.8), 0 0 30px rgba(38, 137, 200, 0.4);
+  }
+}
